@@ -1,0 +1,16 @@
+{
+  "name": "credit-card-spend-allocator",
+  "main": "index.js",
+  "scripts": {
+    "start-backend": "node server.mjs",
+    "start-database": "pg_ctl -D /opt/homebrew/var/postgresql@15 start",
+    "stop-database": "pg_ctl -D /opt/homebrew/var/postgresql@15 stop"
+  },
+  "author": "Olie Ryan-George",
+  "dependencies": {
+    "csv-parser": "^3.2.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
