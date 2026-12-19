@@ -12,6 +12,8 @@ Simply insert an American Express transaction csv into a database.
 1. Online hosting and security for me.
 1. Automatically allocate who is responsible for transaction based on rules.
 1. Enable payment to joint card for what you owe.
+1. Calculate your balance across cards.
+1. Connect to Starling API to auto import Starling data.
 1. Support multiple different payment cards.
 1. Track progress towards spend goals.
 1. Visualise spend split for different categories.

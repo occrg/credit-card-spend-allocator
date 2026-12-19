@@ -4,8 +4,18 @@ const app = express();
 import pg from 'pg'
 const { Pool } = pg 
 
+// const { Readable } = require('stream');
+import { Readable } from 'stream';
 import csv from 'csv-parser';
 import fs from 'fs';
+
+import multer from 'multer';
+
+// Store the file in RAM as a Buffer instead of saving to disk
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
 
 const DATABASE_NAME = "credit_card_spend_allocator";
 
@@ -26,18 +36,28 @@ app.get('/', (req, res) => {
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html');
   res.end(`
-    <form action="" method="post">
-      <button name="upload" value="upvote">Upload bank statement</button>
+    <form action="" method="post" enctype="multipart/form-data">
+      <label for="fileUpload">Upload a CSV of transactions from the Amex website:</label><br/>
+      <input type="file" id="fileUpload" name="transactionsFile" accept=".csv" required/>
+      <button type="submit">Upload</button>
     </form>
   `);
 });
 
-app.post('/', async (req, res) => {
+app.post('/', upload.single("transactionsFile"), async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'No file uploaded.' });
+  }
+
+  const fileContent = req.file.buffer.toString('utf-8');
+
   const results = [];
 
   const client = await pool.connect();
 
-  const stream = fs.createReadStream('activity.csv').pipe(csv());
+  // const stream = fs.createReadStream('activity.csv').pipe(csv());
+  const stream = Readable.from(fileContent).pipe(csv());
+
   for await (const data of stream) {
     const dateItems = data.Date.split("/");
     await client.query(`INSERT INTO spend_transactions (transaction_date, transaction_id, description, address, 
