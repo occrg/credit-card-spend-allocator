@@ -1,15 +1,13 @@
-import express from 'express';
+import express from "express";
 const app = express();
 
-import pg from 'pg'
+import pg from "pg"
 const { Pool } = pg 
 
-// const { Readable } = require('stream');
-import { Readable } from 'stream';
-import csv from 'csv-parser';
-import fs from 'fs';
+import { Readable } from "stream";
+import csv from "csv-parser";
 
-import multer from 'multer';
+import multer from "multer";
 
 // Store the file in RAM as a Buffer instead of saving to disk
 const upload = multer({
@@ -27,35 +25,20 @@ const pool = new Pool({
   database: DATABASE_NAME
 });
 
-pool.on('error', (err, client) => {
-  console.error('Unexpected error on idle client', err)
-  process.exit(-1)
+pool.on("error", (err, client) => {
+  console.error("Unexpected error on idle client", err);
+  process.exit(-1);
 });
 
-app.get('/', (req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/html');
-  res.end(`
-    <form action="" method="post" enctype="multipart/form-data">
-      <label for="fileUpload">Upload a CSV of transactions from the Amex website:</label><br/>
-      <input type="file" id="fileUpload" name="transactionsFile" accept=".csv" required/>
-      <button type="submit">Upload</button>
-    </form>
-  `);
-});
-
-app.post('/', upload.single("transactionsFile"), async (req, res) => {
+app.post("/transactions", upload.single("transactionsFile"), async (req, res) => {
   if (!req.file) {
-    return res.status(400).json({ error: 'No file uploaded.' });
+    return res.status(400).json({ error: "No file uploaded." });
   }
 
-  const fileContent = req.file.buffer.toString('utf-8');
-
-  const results = [];
+  const fileContent = req.file.buffer.toString("utf-8");
 
   const client = await pool.connect();
 
-  // const stream = fs.createReadStream('activity.csv').pipe(csv());
   const stream = Readable.from(fileContent).pipe(csv());
 
   for await (const data of stream) {
@@ -72,14 +55,11 @@ app.post('/', upload.single("transactionsFile"), async (req, res) => {
   await client.end()
 
   res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/html');
-  res.end(`
-    <h1>Done!</h1>
-  `);
+  return res.end();
 });
 
 app.listen(3000, () => {
-  console.log('Server listening on port 3000');
+  console.log("Server listening on port 3000");
 });
 
 

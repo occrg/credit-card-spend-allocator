@@ -1,0 +1,316 @@
+/* Variables */
+:root {
+    --primary-colour: #742FC1;
+    --primary-colour-darkest: #2D0D4F;
+    --primary-colour-dark: #451F6F;
+    --primary-colour-light: #BF99F0;
+    --primary-colour-lighter: #DBC3FA;
+    --primary-colour-lightest: #FBF7FF;
+    --neutral-colour-light: #3E4A5C;
+    --neutral-colour-dark: #33363F;
+    --white-colour: #FAFAFA;
+    --grey-colour: #F2F2F2;
+    --primary-font: "Roboto Condensed";
+}
+
+
+/* Resetting default HTML where necessary */
+h1, h2, p, ul {
+    font-weight: normal;
+    margin-block-start: 0px;
+    margin-block-end: 0px;
+}
+
+/* HTML for tags */
+p:not(:last-child) {
+    margin-bottom: 0.5rem;
+}
+
+/* Layout styles (parent) */
+.horizontal-layout {
+    display: flex;
+}
+
+.vertical-layout {
+    display: flex;
+    flex-direction: column;
+}
+
+.extra-small-horizontal-gap {
+    column-gap: 4px;
+}
+
+.small-horizontal-gap {
+    column-gap: 8px;
+}
+
+.medium-horizontal-gap {
+    column-gap: 16px;
+}
+
+.large-horizontal-gap {
+    column-gap: 32px;
+}
+
+.extra-small-vertical-gap {
+    row-gap: 4px;
+}
+
+.small-vertical-gap {
+    row-gap: 8px;
+}
+
+.medium-vertical-gap {
+    row-gap: 16px;
+}
+
+.large-vertical-gap {
+    row-gap: 32px;
+}
+
+.spread-out {
+    justify-content: space-between;
+}
+
+.primary-middle {
+    justify-content: center;
+}
+
+.primary-right {
+    justify-content: right;
+}
+
+.secondary-middle {
+    align-items: center;
+}
+
+.vertical-scroll {
+    overflow-y: auto;
+}
+
+.wrap-around {
+    flex-wrap: wrap;
+}
+
+
+/* Layout styles (children) */
+.fill-space {
+    flex-grow: 1;
+}
+
+
+/* Text styles */
+.key-text {
+    color: var(--primary-colour-darkest);
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+}
+
+.key-text.primary-background {
+    color: var(--primary-colour-darkest);
+}
+
+.support-text {
+    color: var(--neutral-colour-dark);
+    font-size: 1rem;
+    line-height: 1.25rem;
+}
+
+.no-text-decoration {
+    text-decoration: none;
+}
+
+
+/* Background colour styles */
+.primary-background-light {
+    background-color: var(--primary-colour-light);
+}
+
+.change-on-hover.primary-background-light:hover {
+    background-color: var(--primary-colour-shade);
+}
+
+.primary-background {
+    background-color: var(--primary-colour);
+}
+
+.primary-background-shade {
+    background-color: var(--primary-colour-lightest);
+}
+
+.change-on-hover.primary-background:hover {
+    background-color: var(--primary-colour-lighter);
+}
+
+.white-background {
+    background-color: var(--white-colour);
+}
+
+.neutral-light-background {
+    background-color: var(--grey-colour);
+}
+
+
+/* Padding styles */
+.large-horizontal-padding {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.large-right-padding {
+    padding-right: 16px;
+}
+
+.medium-left-padding {
+    padding-left: 8px;
+}
+
+.medium-horizontal-padding {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.large-vertical-padding {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.medium-large-vertical-padding {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.medium-vertical-padding {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.small-vertical-padding {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.extra-large-bottom-padding {
+    padding-bottom: 24px;
+}
+
+.large-top-padding {
+    padding-top: 16px;
+}
+
+.large-bottom-padding {
+    padding-bottom: 16px;
+}
+
+.medium-bottom-padding {
+    padding-bottom: 8px;
+}
+
+.medium-top-padding {
+    padding-top: 8px;
+}
+
+
+/* Size styles */
+.medium-min-width {
+    min-width: 16rem;
+}
+
+.small-min-width {
+    min-width: 8rem;
+}
+
+.extra-small-min-width {
+    min-width: 6rem;
+}
+
+.extra-extra-small-min-width {
+    min-width: 3rem;
+}
+
+.touchable-area-height {
+    height: 3rem;
+}
+
+.touchable-area-width {
+    width: 3rem;
+}
+
+.large-height {
+    height: 28.5rem;
+    max-height: 70vh;
+}
+
+
+/* Shadow styles */
+.close-to-back-shadow {
+    box-shadow: -0.5px 1px 2px 1px rgba(0, 0, 0, 0.02);
+}
+
+.medium-shadow {
+    box-shadow: -0.5px 1px 2px 0px rgba(0, 0, 0, 0.02),
+    -1px 2px 4px 0.5px rgba(0, 0, 0, 0.02),
+    -2px 4px 8px 1px rgba(0, 0, 0, 0.02);
+}
+
+.far-from-back-shadow {
+    box-shadow: -0.5px 1px 2px 0px rgba(0, 0, 0, 0.02),
+    -1px 2px 4px 0.25px rgba(0, 0, 0, 0.02),
+    -2px 4px 8px 1px rgba(0, 0, 0, 0.02),
+    -4px 8px 16px 2px rgba(0, 0, 0, 0.02),
+    -8px 16px 2rem 4px rgba(0, 0, 0, 0.02); 
+}
+
+
+/* Border styles */
+.medium-border-radius {
+    border-radius: 4px;
+}
+
+.bottom-border {
+    border-bottom: 2px solid var(--primary-colour-darkest);
+}
+
+.full-primary-light-border {
+    border: 1px solid var(--primary-colour-light);
+}
+
+
+/* Transformation styles */
+.rotate-90 {
+    transform: rotate(90deg);
+    transform-origin: 50% 50%;
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+    transform-origin: 50% 50%;
+}
+
+
+.rotate-270 {
+    transform: rotate(270deg);
+    transform-origin: 50% 50%;
+}
+
+/* Interactive element styles */
+.text-selection * {
+    cursor: text;
+}
+
+.non-text-clickable {
+    cursor: pointer;
+}
+
+input {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+textarea {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+}
